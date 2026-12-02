@@ -236,6 +236,15 @@ jobs:
       - name: No function may get more complex than the baseline
         run: python3 scripts/check-complexity.py
 
+  readme:
+    name: README follows the template
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.2
+      # The portfolio README template fixes the level-2 headings and
+      # their order; nothing held this README to it, and it drifted.
+      - run: python3 scripts/check-readme.py
+
   example-coverage:
     name: Examples cover the public API
     runs-on: ubuntu-latest
