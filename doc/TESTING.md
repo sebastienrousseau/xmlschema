@@ -44,7 +44,7 @@ argument for measuring this way -- on the first run there were 20,682
 of them, and a harness that counted them would have reported 74.2%
 while measuring almost nothing.
 
-```
+```text
 overall  34564 pass, 1399 fail, 0 panic, 3392 unsupported, 65 blocked
          96.1% of 35963 decided (91.2% coverage of 39420)
 ```
@@ -99,4 +99,3 @@ Branch coverage needs a nightly toolchain: `cargo llvm-cov --branch`
 does not build on the version this project pins. It was recorded as
 unmeasurable for a while on the strength of that one failure, which
 was a conclusion drawn from a single attempt.
-

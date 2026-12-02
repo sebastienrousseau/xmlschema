@@ -2,7 +2,7 @@
 
 # Migration
 
-### From `xmllint --schema`
+## From `xmllint --schema`
 
 | `xmllint` | `xmlschema` |
 |---|---|
@@ -14,7 +14,7 @@
 The useful difference is that violations are data rather than a stream
 of text to grep.
 
-### From `libxml`'s `XmlSchemaValidationContext`
+## From `libxml`'s `XmlSchemaValidationContext`
 
 | `libxml` | `xmlschema` |
 |---|---|

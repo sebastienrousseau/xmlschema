@@ -1,0 +1,33 @@
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+//
+// markdownlint-cli2 configuration, run in CI (the `markdown` job) and by
+// scripts/gate.sh. Every rule is on except where a convention this
+// repository is required to follow says otherwise; each exception names
+// that convention.
+{
+  "config": {
+    "default": true,
+    // ~/Code/README-TEMPLATE.md puts each badge's HTML on one long line
+    // and release notes keep each Highlights bullet on one line (copied
+    // verbatim to the release page), so length is not checked.
+    "MD013": false,
+    // The template's Contents groups links under bold labels
+    // (**Getting started**), which this rule reads as fake headings.
+    "MD036": false,
+    // ~/Code/README-TEMPLATE.md mandates the centred HTML header, badge
+    // row and demo block; nothing else may use HTML.
+    "MD033": {
+      "allowed_elements": ["p", "a", "img", "h1", "br", "code", "sub", "sup"]
+    },
+    // Keep a Changelog repeats `### Added` / `### Fixed` under each
+    // release, so only sibling headings must differ.
+    "MD024": { "siblings_only": true },
+    // The README opens with an SPDX comment and the template's HTML
+    // <h1>, which this rule does not recognise as a title.
+    "MD041": false,
+    // Tables use the template's `| :--- |` form, not padded columns.
+    "MD060": false
+  },
+  "globs": ["**/*.md"],
+  "ignores": [".git/**", "**/target/**", "conformance/**", "fuzz/corpus/**", "fuzz/artifacts/**"]
+}

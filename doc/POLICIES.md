@@ -28,5 +28,6 @@ does is called out in the CHANGELOG.
 
 One runtime dependency, `oxml`, with default features off and only
 `std` and `xpath` enabled. A new dependency of any kind needs the
-maintainer's explicit approval. `cargo deny` and `cargo audit` run in
-CI.
+maintainer's explicit approval, recorded in [`adr/`](adr/index.md)
+(markdownlint-cli2, a CI-only tool, is the first). `cargo deny` and
+`cargo audit` run in CI.

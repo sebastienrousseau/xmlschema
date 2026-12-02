@@ -14,7 +14,7 @@
   <a href="https://github.com/sebastienrousseau/xmlschema/actions"><img src="https://img.shields.io/github/actions/workflow/status/sebastienrousseau/xmlschema/ci.yml?style=for-the-badge&logo=github" alt="Build" height="28" /></a>
   <a href="https://crates.io/crates/xmlschema"><img src="https://img.shields.io/crates/v/xmlschema.svg?style=for-the-badge&color=fc8d62&logo=rust" alt="Registry" height="28" /></a>
   <a href="https://docs.rs/xmlschema"><img src="https://img.shields.io/badge/docs.rs-xmlschema-66c2a5?style=for-the-badge&labelColor=555555&logo=docs.rs" alt="Docs" height="28" /></a>
-  <a href="https://github.com/sebastienrousseau/xmlschema/actions/workflows/scorecard.yml"><img src="https://img.shields.io/github/actions/workflow/status/sebastienrousseau/xmlschema/scorecard.yml?style=for-the-badge&label=Scorecard%20scan&logo=openssf" alt="Scorecard scan workflow status" height="28" /></a>
+  <a href="https://scorecard.dev/viewer/?uri=github.com/sebastienrousseau/xmlschema"><img src="https://img.shields.io/ossf-scorecard/github.com/sebastienrousseau/xmlschema?style=for-the-badge&label=OpenSSF%20Scorecard&logo=openssf" alt="OpenSSF Scorecard" height="28" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0%20OR%20MIT-blue.svg?style=for-the-badge" alt="License: Apache-2.0 OR MIT" height="28" /></a>
   <a href="https://github.com/sebastienrousseau/xmlschema/blob/main/doc/POLICIES.md"><img src="https://img.shields.io/badge/MSRV-1.89.0-93450a.svg?style=for-the-badge&logo=rust" alt="MSRV 1.89.0" height="28" /></a>
   <a href="https://www.bestpractices.dev/projects/14315"><img src="https://img.shields.io/cii/level/14315?style=for-the-badge&label=OpenSSF%20Best%20Practices&logo=openssf" alt="OpenSSF Best Practices" height="28" /></a>
@@ -64,7 +64,7 @@
 
 ```toml
 [dependencies]
-xmlschema = "=0.0.17"
+xmlschema = "=0.0.18"
 oxml = "=0.0.17"
 ```
 
@@ -340,10 +340,10 @@ posture:
 - **Supply chain.** One runtime dependency; `cargo deny` and
   `cargo audit` in CI; actions pinned by SHA.
 
-Scorecard scans use a digest-pinned upstream image. Results are retained
-as CI artifacts and repository posture findings in GitHub code scanning,
-not published to Scorecard's public service. The badge shows workflow
-status, not a security score; a successful scan can still report findings.
+OpenSSF Scorecard runs on every push to `main` and weekly, and publishes
+its score to the public service: the badge links to the full report.
+The same results are kept as CI artifacts and as repository posture
+findings in GitHub code scanning.
 
 Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 
@@ -352,6 +352,8 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 ## Documentation
 
 - [API documentation](https://docs.rs/xmlschema)
+- [User guide](https://oxmllib.com/schema/): the schema chapter of the
+  oxml family manual at oxmllib.com
 - [`doc/`](doc/README.md): architecture, coverage, patterns, testing,
   comparison, benchmarks, migration from `xmllint` and `libxml`, FAQ,
   policies and roadmap
