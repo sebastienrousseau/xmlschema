@@ -11,7 +11,10 @@ import tomllib
 import unittest
 
 ROOT = Path(__file__).resolve().parent.parent
-SIGNER = 'sebastian.rousseau@gmail.com namespaces="git" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDjGRQyeM79nAb4GHcpGzXMKq7HE3xyEOev4gVsnBN1e\n'
+# The approved release signers: the original ED25519 key, and from
+# 0.0.18 the maintainer's Secretive (Secure Enclave) ECDSA key.
+SIGNER = ('sebastian.rousseau@gmail.com namespaces="git" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDjGRQyeM79nAb4GHcpGzXMKq7HE3xyEOev4gVsnBN1e\n'
+          'sebastienrousseau@users.noreply.github.com namespaces="git" ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBPreWyAFLkagDnH3b494TeKWSaFWAhpZEvF5QZKxBZygMT1vbfbfLf4HPRwnmAp0lODna8RLaO7uG5D0c885V6M=\n')
 
 
 def run(args, cwd, env):
@@ -51,8 +54,9 @@ class ReleaseTrust(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             fixture = Path(folder)
             run(["git", "init", "-q", "."], fixture, env)
-            for key in ("trusted", "untrusted"):
-                run(["ssh-keygen", "-q", "-t", "ed25519", "-N", "",
+            for key, kind in (("trusted", "ed25519"), ("untrusted", "ed25519"),
+                              ("trusted_ecdsa", "ecdsa")):
+                run(["ssh-keygen", "-q", "-t", kind, "-N", "",
                      "-f", str(fixture / key)], fixture, env)
             settings = {"user.name": "Release test", "user.email": "test@example.invalid",
                         "gpg.format": "ssh", "commit.gpgsign": "false",
@@ -62,14 +66,18 @@ class ReleaseTrust(unittest.TestCase):
                 run(["git", "config", name, value], fixture, env)
             run(["git", "commit", "-q", "--allow-empty", "-m", "fixture"], fixture, env)
             (fixture / ".github").mkdir()
-            public = (fixture / "trusted.pub").read_text().strip()
-            (fixture / ".github/allowed_signers").write_text(
-                'test@example.invalid namespaces="git" ' + public + "\n")
+            (fixture / ".github/allowed_signers").write_text("".join(
+                'test@example.invalid namespaces="git" '
+                + (fixture / (key + ".pub")).read_text().strip() + "\n"
+                for key in ("trusted", "trusted_ecdsa")))
             cases = [
                 (["-s", "-m", self.crate + " v0.0.11"], True),
                 (["-s", "-m", "wrong v0.0.11"], False),
                 (["-a", "-m", self.crate + " v0.0.11"], False),
                 ([], False),
+                # An ECDSA signer, the Secretive key type, verifies too.
+                (["-s", "-u", str(fixture / "trusted_ecdsa"),
+                  "-m", self.crate + " v0.0.11"], True),
                 (["-s", "-u", str(fixture / "untrusted"),
                   "-m", self.crate + " v0.0.11"], False),
             ]
