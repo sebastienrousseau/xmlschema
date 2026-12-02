@@ -3,7 +3,7 @@
 
 CARGO ?= cargo
 
-.PHONY: all check clippy test fmt doc docs docs-serve gate demo clean
+.PHONY: all check clippy test fmt doc gate complexity readme demo clean
 
 all: fmt check clippy test
 
@@ -22,6 +22,14 @@ fmt:
 doc:
 	RUSTDOCFLAGS="-D warnings" $(CARGO) doc --no-deps --all-features
 
+gate: ## Everything CI runs, fastest failure first
+	./scripts/gate.sh
+
+complexity: ## The complexity ratchet (needs rust-code-analysis-cli 0.0.25)
+	python3 scripts/check-complexity.py
+
+readme: ## README against the portfolio template
+	python3 scripts/check-readme.py
 
 demo: ## Generate terminal demo GIF using VHS
 	vhs .github/demo.tape
