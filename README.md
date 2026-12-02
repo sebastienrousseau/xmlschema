@@ -64,7 +64,7 @@
 
 ```toml
 [dependencies]
-xmlschema = "=0.0.17"
+xmlschema = "=0.0.18"
 oxml = "=0.0.17"
 ```
 
