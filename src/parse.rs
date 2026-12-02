@@ -562,75 +562,87 @@ fn check_identities_structure(doc: &Document) -> Result<(), SchemaError> {
     let ncname = crate::datatype::Datatype::from_name("NCName");
     let mut seen_names: BTreeSet<&str> = BTreeSet::new();
     for id in doc.descendants() {
-        let Some(kind) = local_name(doc, id) else {
-            continue;
-        };
-        match kind {
-            "unique" | "key" | "keyref" => {
-                if doc.parent(id).and_then(|p| local_name(doc, p))
-                    != Some("element")
-                {
-                    return err(format!(
-                        "xs:{kind} is only permitted inside xs:element"
-                    ));
-                }
-                let Some(name) = doc.attribute(id, "name") else {
-                    return err(format!("xs:{kind} is missing `name`"));
-                };
-                if !ncname.is_some_and(|t| t.accepts(name)) {
-                    return err(format!(
-                        "xs:{kind} name `{name}` is not a valid NCName"
-                    ));
-                }
-                if !seen_names.insert(name) {
-                    return err(format!(
-                        "identity constraint `{name}` is declared twice"
-                    ));
-                }
-                if kind == "keyref" && doc.attribute(id, "refer").is_none() {
-                    return err("xs:keyref is missing `refer`");
-                }
-                if kind != "keyref" && doc.attribute(id, "refer").is_some() {
-                    return err(format!(
-                        "xs:{kind} may not carry a `refer` attribute"
-                    ));
-                }
-                check_identity_children(doc, id, kind)?;
+        match local_name(doc, id) {
+            Some(kind @ ("unique" | "key" | "keyref")) => {
+                check_identity_constraint(
+                    doc,
+                    id,
+                    kind,
+                    ncname,
+                    &mut seen_names,
+                )?;
             }
-            "selector" | "field" => {
-                if !matches!(
-                    doc.parent(id).and_then(|p| local_name(doc, p)),
-                    Some("unique" | "key" | "keyref")
-                ) {
-                    return err(format!(
-                        "xs:{kind} is only permitted inside xs:unique, \
-                         xs:key, or xs:keyref"
-                    ));
-                }
-                if doc.attribute(id, "name").is_some() {
-                    return err(format!(
-                        "xs:{kind} may not carry a `name` attribute"
-                    ));
-                }
-                let Some(xpath) = doc.attribute(id, "xpath") else {
-                    return err(format!("xs:{kind} is missing `xpath`"));
-                };
-                if doc
-                    .children(id)
-                    .iter()
-                    .filter_map(|&c| local_name(doc, c))
-                    .any(|c| c != "annotation")
-                {
-                    return err(format!(
-                        "xs:{kind} may only contain xs:annotation"
-                    ));
-                }
-                check_identity_xpath(xpath, kind == "field")?;
+            Some(kind @ ("selector" | "field")) => {
+                check_identity_step(doc, id, kind)?;
             }
             _ => {}
         }
     }
     Ok(())
+}
+
+/// Rules for one `xs:unique`, `xs:key` or `xs:keyref`: its place, its
+/// `name` (a schema-unique `NCName`), its `refer`, and its children.
+fn check_identity_constraint<'d>(
+    doc: &'d Document,
+    id: NodeId,
+    kind: &str,
+    ncname: Option<crate::datatype::Datatype>,
+    seen_names: &mut BTreeSet<&'d str>,
+) -> Result<(), SchemaError> {
+    if doc.parent(id).and_then(|p| local_name(doc, p)) != Some("element") {
+        return err(format!("xs:{kind} is only permitted inside xs:element"));
+    }
+    let Some(name) = doc.attribute(id, "name") else {
+        return err(format!("xs:{kind} is missing `name`"));
+    };
+    if !ncname.is_some_and(|t| t.accepts(name)) {
+        return err(format!("xs:{kind} name `{name}` is not a valid NCName"));
+    }
+    if !seen_names.insert(name) {
+        return err(format!("identity constraint `{name}` is declared twice"));
+    }
+    let has_refer = doc.attribute(id, "refer").is_some();
+    if kind == "keyref" && !has_refer {
+        return err("xs:keyref is missing `refer`");
+    }
+    if kind != "keyref" && has_refer {
+        return err(format!("xs:{kind} may not carry a `refer` attribute"));
+    }
+    check_identity_children(doc, id, kind)
+}
+
+/// Rules for one `xs:selector` or `xs:field`: its place, its attributes,
+/// its content, and its restricted `XPath`.
+fn check_identity_step(
+    doc: &Document,
+    id: NodeId,
+    kind: &str,
+) -> Result<(), SchemaError> {
+    if !matches!(
+        doc.parent(id).and_then(|p| local_name(doc, p)),
+        Some("unique" | "key" | "keyref")
+    ) {
+        return err(format!(
+            "xs:{kind} is only permitted inside xs:unique, \
+             xs:key, or xs:keyref"
+        ));
+    }
+    if doc.attribute(id, "name").is_some() {
+        return err(format!("xs:{kind} may not carry a `name` attribute"));
+    }
+    let Some(xpath) = doc.attribute(id, "xpath") else {
+        return err(format!("xs:{kind} is missing `xpath`"));
+    };
+    if doc
+        .children(id)
+        .iter()
+        .filter_map(|&c| local_name(doc, c))
+        .any(|c| c != "annotation")
+    {
+        return err(format!("xs:{kind} may only contain xs:annotation"));
+    }
+    check_identity_xpath(xpath, kind == "field")
 }
 
 /// Check that an identity constraint contains one `xs:selector`

@@ -93,6 +93,13 @@ step "published figures" python3 scripts/check-figures.py
 
 step "package claims" python3 scripts/check-package.py
 
+# The ratchet CI runs: no new offender over the complexity ceilings,
+# and no baselined one made worse. Needs `rust-code-analysis-cli`
+# 0.0.25 (`cargo install rust-code-analysis-cli --version 0.0.25 --locked`).
+step "complexity ratchet" python3 scripts/check-complexity.py
+step "README template" python3 scripts/check-readme.py
+step "wasm32 build"   cargo "+$TOOLCHAIN" check --lib --target wasm32-unknown-unknown
+
 step "MSRV $MSRV" cargo "+$MSRV" check --all-features
 
 echo
