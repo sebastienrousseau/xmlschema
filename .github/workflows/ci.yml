@@ -245,6 +245,20 @@ jobs:
       # their order; nothing held this README to it, and it drifted.
       - run: python3 scripts/check-readme.py
 
+  wasm:
+    name: Builds for wasm32
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.2
+      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
+        with:
+          toolchain: 1.98.0
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+      # The README lists WebAssembly as a reason to choose this crate
+      # over libxml. That claim was never built anywhere; now it is.
+      - run: cargo check --lib --target wasm32-unknown-unknown
+
   example-coverage:
     name: Examples cover the public API
     runs-on: ubuntu-latest

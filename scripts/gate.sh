@@ -98,6 +98,7 @@ step "package claims" python3 scripts/check-package.py
 # 0.0.25 (`cargo install rust-code-analysis-cli --version 0.0.25 --locked`).
 step "complexity ratchet" python3 scripts/check-complexity.py
 step "README template" python3 scripts/check-readme.py
+step "wasm32 build"   cargo "+$TOOLCHAIN" check --lib --target wasm32-unknown-unknown
 
 step "MSRV $MSRV" cargo "+$MSRV" check --all-features
 
