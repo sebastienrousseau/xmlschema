@@ -14,7 +14,6 @@ src/derive.rs	particle_of	22	2	34	82
 src/model.rs	Facets::inherit_from	9	8	45	29
 src/parse.rs	check_attribute_order	12	5	21	35
 src/parse.rs	check_derivation	19	20	32	91
-src/parse.rs	check_identities_structure	21	32	33	74
 src/parse.rs	check_identity_xpath	17	19	21	48
 src/parse.rs	check_structure	34	31	40	129
 src/parse.rs	parse_attributes_uncached	15	21	29	65
