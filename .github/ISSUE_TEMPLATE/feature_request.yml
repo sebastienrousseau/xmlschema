@@ -1,0 +1,22 @@
+name: Feature request
+description: An XSD construct or behaviour the crate should support and does not.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What you are trying to validate
+      description: The schema construct or task, not the API you imagine for it.
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: What you do today instead
+  - type: dropdown
+    id: crate
+    attributes:
+      label: Which crate
+      options: [xmlschema, oxml, oxml-cli, oxml-wasm, oxml-mcp, oxml-lsp, oxml-json, not sure]
+    validations:
+      required: true

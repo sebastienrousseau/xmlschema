@@ -1,0 +1,39 @@
+name: Bug report
+description: A schema parsed wrongly, a document validated wrongly, or a panic.
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: xmlschema version
+      placeholder: "0.0.17"
+    validations:
+      required: true
+  - type: textarea
+    id: schema
+    attributes:
+      label: Smallest schema that shows it
+      description: Paste the XSD inline. Attach a file only if it cannot be shortened.
+      render: xml
+    validations:
+      required: true
+  - type: textarea
+    id: document
+    attributes:
+      label: Smallest document that shows it
+      description: Leave empty if the schema alone fails to parse.
+      render: xml
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected, and what happened
+      description: Include the SchemaError or the Report's violations verbatim, and what support::unsupported says about the schema.
+    validations:
+      required: true
+  - type: dropdown
+    id: entry
+    attributes:
+      label: Entry point
+      options: [parse_schema, parse_schema_with, validate, Pattern, support::unsupported, Other]
+    validations:
+      required: true
