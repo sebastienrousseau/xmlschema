@@ -218,9 +218,9 @@ checksum = "d6790f58c7ff633d8771f42965289203411a5e5c68388703c06e14f24770b41e"
 
 [[package]]
 name = "oxml"
-version = "0.0.13"
+version = "0.0.17"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "396a52ae51fc990e11a3333ec3ed6e218cfc9135595ff687e048d4643a48d1f1"
+checksum = "111eacc0f79c711319153b3e047537f8a1372e0260b2a98b02cac0a62cd489a2"
 
 [[package]]
 name = "page_size"

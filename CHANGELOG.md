@@ -38,8 +38,8 @@ changes are folded in here; 0.0.16 was never prepared.
   baseline, is split into three; behaviour is unchanged and the
   baseline drops from 41 to 40 offenders.
 - Advance the package, conformance helper and fuzz harness to 0.0.17
-  (still `oxml = "=0.0.13"`, the latest published core) and refresh
-  the root and fuzz `Cargo.lock` files.
+  with `oxml = "=0.0.17"`, and refresh the root and fuzz `Cargo.lock`
+  files from the published oxml 0.0.17.
 - Advance `taiki-e/install-action` from v2.88.0 to v2.90.10 in
   `ci.yml` and `release.yml` (#89, #92).
 - Advance `EmbarkStudios/cargo-deny-action` from v2.1.1 to v2.1.4 in
