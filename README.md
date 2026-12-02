@@ -352,6 +352,8 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 ## Documentation
 
 - [API documentation](https://docs.rs/xmlschema)
+- [User guide](https://oxmllib.com/schema/): the schema chapter of the
+  oxml family manual at oxmllib.com
 - [`doc/`](doc/README.md): architecture, coverage, patterns, testing,
   comparison, benchmarks, migration from `xmllint` and `libxml`, FAQ,
   policies and roadmap
