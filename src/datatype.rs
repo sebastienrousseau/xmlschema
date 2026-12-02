@@ -842,16 +842,15 @@ fn strip_zone(v: &str) -> &str {
         return rest;
     }
     // An offset is `±hh:mm`, six characters, and must not be confused
-    // with the leading `-` of a negative year.
-    if v.len() > 6 {
-        let (head, tail) = v.split_at(v.len() - 6);
-        if (tail.starts_with('+') || tail.starts_with('-'))
-            && tail.as_bytes()[3] == b':'
-            && tail[1..3].bytes().all(|b| b.is_ascii_digit())
-            && tail[4..].bytes().all(|b| b.is_ascii_digit())
-        {
-            return head;
-        }
+    // with the leading `-` of a negative year. Matched as bytes: the
+    // value may hold any character, so `len - 6` need not be a char
+    // boundary, but it is one whenever the byte there is `+` or `-`.
+    let b = v.as_bytes();
+    if let Some(cut) = b.len().checked_sub(6).filter(|&c| c > 0)
+        && let [b'+' | b'-', h1, h2, b':', m1, m2] = b[cut..]
+        && [h1, h2, m1, m2].iter().all(u8::is_ascii_digit)
+    {
+        return &v[..cut];
     }
     v
 }

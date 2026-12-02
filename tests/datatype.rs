@@ -523,3 +523,33 @@ fn the_name_productions_reach_beyond_ascii() {
     assert!(!ty("duration").accepts("P1"));
     assert!(!ty("duration").accepts("PT.S"));
 }
+
+/// Found by the `parse_schema` fuzzer: a date-like value whose sixth
+/// byte from the end fell inside a multi-byte character panicked the
+/// timezone check, which sliced at that byte. Every temporal type goes
+/// through the same check, so each one is tried, for both the lexical
+/// test and the ordering key a range facet uses.
+#[test]
+fn a_multibyte_value_never_panics_the_timezone_check() {
+    let temporal = [
+        "date",
+        "dateTime",
+        "time",
+        "gYear",
+        "gYearMonth",
+        "gMonth",
+        "gDay",
+        "gMonthDay",
+    ];
+    // `扞` is three bytes, so `len - 6` lands inside it.
+    let values = ["扞扞e", "2001-01-01扞e", "e扞:00", "T扞+0扞", "扞"];
+    for name in temporal {
+        for v in values {
+            assert!(!ty(name).accepts(v), "{name} must reject {v:?}");
+            assert_eq!(ty(name).order_key(v), None, "{name} {v:?}");
+        }
+    }
+    // A real offset is still recognised and stripped.
+    assert!(ty("date").accepts("2001-01-01+05:30"));
+    assert!(ty("date").accepts("2001-01-01Z"));
+}

@@ -49,6 +49,11 @@ changes are folded in here; 0.0.16 was never prepared.
 
 ### Fixed
 
+- A date, time or `g*` value containing a multi-byte character could
+  panic the parser (and validation): the timezone check sliced the
+  value six bytes from its end, which need not be a character
+  boundary. Found by the `parse_schema` fuzzer on `main`; the offset is
+  now matched as bytes, and the crashing input is a fuzz seed.
 - `make gate` printed "Nothing to be done" and exited 0 without running
   a check: `gate` was declared phony but had no rule. It now runs
   `scripts/gate.sh`.

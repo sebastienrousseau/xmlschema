@@ -8,7 +8,7 @@ cargo clippy --all-targets --all-features -- -D warnings
 cargo run --example validate
 ```
 
-247 tests over schema parsing, every built-in simple type, every
+248 tests over schema parsing, every built-in simple type, every
 restriction facet, the pattern engine, the validator's content models
 and cardinality, and the derivation relation.
 
