@@ -245,6 +245,18 @@ jobs:
       # their order; nothing held this README to it, and it drifted.
       - run: python3 scripts/check-readme.py
 
+  markdown:
+    name: Markdown lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.2
+        with:
+          persist-credentials: false
+      # Rules and exceptions live in .markdownlint-cli2.jsonc. This
+      # action bundles markdownlint-cli2 0.24.2; scripts/gate.sh runs the
+      # same version, so move both together.
+      - uses: DavidAnson/markdownlint-cli2-action@3ce8f712b5d8f31acd8e201be6d97e3d2bb23eb7 # v25.1.0
+
   wasm:
     name: Builds for wasm32
     runs-on: ubuntu-latest

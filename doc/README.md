@@ -15,6 +15,7 @@
 | [POLICIES.md](POLICIES.md) | MSRV, versioning, dependencies |
 | [ROADMAP.md](ROADMAP.md) | What comes next |
 | [ASSURANCE-CASE.md](ASSURANCE-CASE.md) | The evidence offered for this crate's claims |
+| [adr/](adr/index.md) | Decision records: Markdown linting |
 
 The XML library's documentation:
 <https://github.com/sebastienrousseau/oxml/tree/main/doc>.
