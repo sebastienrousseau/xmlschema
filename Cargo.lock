@@ -433,7 +433,7 @@ dependencies = [
 
 [[package]]
 name = "xmlschema"
-version = "0.0.15"
+version = "0.0.17"
 dependencies = [
  "criterion",
  "oxml",
@@ -441,7 +441,7 @@ dependencies = [
 
 [[package]]
 name = "xmlschema-conformance"
-version = "0.0.15"
+version = "0.0.17"
 dependencies = [
  "oxml",
  "xmlschema",

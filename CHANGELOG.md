@@ -8,22 +8,53 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 Every member of the [oxml](https://github.com/sebastienrousseau/oxml)
 suite ships the same version number.
 
-## [0.0.15] - 2026-11-22
+## [0.0.17] - Unreleased
+
+The oxml family re-syncs on one version: every member ships 0.0.17,
+so this crate moves from 0.0.14 (the last published release) to
+0.0.17. 0.0.15 was prepared but never tagged or published, and its
+changes are folded in here; 0.0.16 was never prepared.
+
+### Added
+
+- A complexity ratchet: `scripts/check-complexity.py` measures every
+  function in `src/` with `rust-code-analysis-cli` 0.0.25 (as oxml
+  does) against cyclomatic 10, cognitive 15, Halstead difficulty 30
+  and 60 lines. `complexity-baseline.tsv` holds the existing
+  offenders; CI fails on a new one or a worse one.
+- A `wasm32-unknown-unknown` build check in CI and the gate, for the
+  WebAssembly support the README claims.
+- `scripts/check-readme.py`, run in CI and the gate, holding the
+  README to the portfolio template's headings and order.
+- Issue forms and a pull request template.
+- `doc/ARCHITECTURE.md`, `doc/POLICIES.md`, `doc/COMPARISON.md`,
+  `doc/BENCHMARKS.md`, `doc/MIGRATION.md` and `doc/FAQ.md`.
 
 ### Changed
 
-- Advance the package, conformance helper, and fuzz harness to 0.0.15
+- The README follows the portfolio template. Content that did not fit
+  a template section moved to `doc/`.
+- `check_identities_structure`, the worst function in the complexity
+  baseline, is split into three; behaviour is unchanged and the
+  baseline drops from 41 to 40 offenders.
+- Advance the package, conformance helper and fuzz harness to 0.0.17
   (still `oxml = "=0.0.13"`, the latest published core) and refresh
   the root and fuzz `Cargo.lock` files.
-- Advance `taiki-e/install-action` from v2.88.0 to v2.90.6 in `ci.yml`
-  and `release.yml` (#89).
-- Advance `EmbarkStudios/cargo-deny-action` from v2.1.1 to v2.1.2 in
-  `security.yml` (#88).
-- Advance `github/codeql-action` from v4.39.1 to v4.39.3 in
-  `codeql.yml` and `scorecard.yml` (#85).
+- Advance `taiki-e/install-action` from v2.88.0 to v2.90.10 in
+  `ci.yml` and `release.yml` (#89, #92).
+- Advance `EmbarkStudios/cargo-deny-action` from v2.1.1 to v2.1.4 in
+  `security.yml` (#88, #93).
+- Advance `github/codeql-action` from v4.39.1 to v4.39.5 in
+  `codeql.yml` and `scorecard.yml` (#85, #91).
 
 ### Fixed
 
+- `make gate` printed "Nothing to be done" and exited 0 without running
+  a check: `gate` was declared phony but had no rule. It now runs
+  `scripts/gate.sh`.
+- The README's FAQ cited `doc/CONFORMANCE.md`, which never existed;
+  the migration table said `xs:import` was unsupported; and the example
+  table listed one of four examples.
 - The fuzz license and Scorecard policy tests asserted one exact
   action revision, so every Dependabot pin bump turned CI red. They now
   require a full 40-character commit SHA pin (and, for cargo-deny, the
