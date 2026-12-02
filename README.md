@@ -163,7 +163,7 @@ already depend on.
 | Identity constraints | `key`, `keyref`, `unique` with scoped selectors and fields | ✅ |
 | `xs:import` / `xs:include` | Through a caller-supplied `SchemaSource` | ✅ |
 | Conformance | **96.1%** of the decided tests in the 39,420-test W3C XSD suite, ratcheted | ✅ |
-| Tests | 247 tests, plus the conformance suite | ✅ |
+| Tests | 248 tests, plus the conformance suite | ✅ |
 | Substitution groups, `xs:redefine` | | ✗ |
 
 An unsupported construct is skipped rather than rejected: the
