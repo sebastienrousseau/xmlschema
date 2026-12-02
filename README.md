@@ -65,7 +65,7 @@
 ```toml
 [dependencies]
 xmlschema = "=0.0.18"
-oxml = "=0.0.17"
+oxml = "=0.0.18"
 ```
 
 Use the `oxml` version `xmlschema` itself pins, so a document crossing
