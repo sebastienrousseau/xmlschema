@@ -214,6 +214,28 @@ jobs:
         env:
           RUSTDOCFLAGS: "-D warnings"
 
+  complexity:
+    name: Complexity ratchet
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.2
+      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
+        with:
+          toolchain: 1.98.0
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+      # The same tool, version and script as oxml's ratchet, so the
+      # family measures complexity one way.
+      - name: Install rust-code-analysis-cli
+        run: cargo install rust-code-analysis-cli --version 0.0.25 --locked
+      # Per-function ceilings: cyclomatic 10, cognitive 15, Halstead
+      # difficulty 30, 60 source lines. The functions already over one
+      # are listed in `complexity-baseline.tsv` with their numbers; a
+      # new offender, or a listed one that got worse, fails here. The
+      # baseline is rewritten only by `--update`, which can only lower a
+      # number or drop a row, so the backlog shrinks and never grows.
+      - name: No function may get more complex than the baseline
+        run: python3 scripts/check-complexity.py
+
   example-coverage:
     name: Examples cover the public API
     runs-on: ubuntu-latest
