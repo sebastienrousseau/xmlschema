@@ -30,6 +30,10 @@ suite ships the same version number.
 - **The README links the family manual** at
   <https://oxmllib.com/schema/>.
 
+- **Built on the family's 0.0.18.** The `oxml` pin moves
+  from `=0.0.17` to `=0.0.18`, published on crates.io, so every
+  member of the suite ships the same version.
+
 ### Fixed
 
 - `doc/MIGRATION.md` skipped a heading level, and `doc/TESTING.md` had
