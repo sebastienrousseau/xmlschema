@@ -1,10 +1,17 @@
 # SPDX-License-Identifier: Apache-2.0 OR MIT
 name: Scorecard
 
-# Run the verified upstream executable without its mutable image tag.
-# Public Scorecard publication is disabled: its workflow allowlist does
-# not accept digest-pinned container steps. Keep posture findings visible
-# as artifacts and categorized code-scanning results, separate from CodeQL.
+# OpenSSF Scorecard: supply-chain posture, scored and published to the
+# OpenSSF REST API so the README badge and the public viewer work:
+#   badge:  https://api.scorecard.dev/projects/github.com/sebastienrousseau/xmlschema/badge
+#   viewer: https://scorecard.dev/viewer/?uri=github.com/sebastienrousseau/xmlschema
+#
+# Publishing verifies this file (ossf/scorecard-webapp): no workflow-level
+# write permission or env, `id-token: write` on the analysis job only, and
+# that job may hold only `uses:` steps from a short allowlist (checkout,
+# scorecard-action, upload-artifact, upload-sarif, harden-runner). So the
+# policy test and the SARIF upload run as separate jobs, fed by the
+# artifact. On pull requests the action skips publishing by itself.
 on:
   branch_protection_rule:
   schedule:
@@ -14,10 +21,22 @@ on:
   pull_request:
     branches: [main]
 
-permissions:
-  contents: read
+permissions: read-all
 
 jobs:
+  policy:
+    name: Scorecard policy
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.2
+        with:
+          persist-credentials: false
+
+      - name: Check Scorecard policy
+        run: python3 scripts/test-scorecard-policy.py
+
   analysis:
     name: Scorecard analysis
     runs-on: ubuntu-latest
@@ -25,28 +44,47 @@ jobs:
     permissions:
       contents: read
       actions: read
-      security-events: write
+      id-token: write # publish results (OIDC)
 
     steps:
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.2
         with:
           persist-credentials: false
 
-      - name: Check Scorecard policy
-        run: python3 scripts/test-scorecard-policy.py
-
-      # v2.5.0, linux/amd64; GitHub build provenance binds this digest to
-      # ossf/scorecard-action commit fa7117db83c52d787ae5a89f350999701505d78e.
-      # Direct container steps do not inherit action.yaml input defaults.
       - name: Run analysis
-        uses: docker://ghcr.io/ossf/scorecard-action@sha256:1e1481c65fc2407d3fd6ab18a23c741eb4d1c0d9359ebafc4b3ab13aa61d8627
-        env:
-          INPUT_RESULTS_FILE: results.sarif
-          INPUT_RESULTS_FORMAT: sarif
-          INPUT_FILE_MODE: archive
-          INPUT_REPO_TOKEN: ${{ github.token }}
-          INPUT_PUBLISH_RESULTS: "false"
+        uses: ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5 # v2.6.0
+        with:
+          results_file: results.sarif
+          results_format: sarif
+          publish_results: true
+
+      # Retain comparisons for five days; missing output is a failure.
+      - name: Upload the results as an artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: Scorecard SARIF
+          path: results.sarif
+          retention-days: 5
+          if-no-files-found: error
+
+  upload:
+    name: Scorecard code scanning
+    needs: analysis
+    # Fork PRs keep the artifact without requiring write access.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.fork == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+      security-events: write
+
+    steps:
+      - name: Download the results
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: Scorecard SARIF
 
       # On pull_request events, scorecard-action skips online-scm and
       # branch-protection checks and omits their SARIF runs, causing GitHub
@@ -91,20 +129,9 @@ jobs:
               path.write_text(json.dumps(sarif, indent=2) + "\n")
           PY
 
-      # Retain comparisons for five days; missing output is a failure.
-      - name: Upload the results as an artifact
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: Scorecard SARIF
-          path: results.sarif
-          retention-days: 5
-          if-no-files-found: error
-
-      # Fork PRs retain the artifact without requiring write access.
       # These are repository posture findings, not source-code defects;
       # do not dismiss them merely to reduce the alert count.
       - name: Upload posture results to code scanning
-        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.fork == false
         uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           sarif_file: results.sarif

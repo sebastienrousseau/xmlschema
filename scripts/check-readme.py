@@ -13,11 +13,10 @@ it by 0.0.16. This checks the three things the template makes a rule:
 - no `{{PLACEHOLDER}}` left outside code;
 - the SPDX line, the centred title and the Scorecard badge.
 
-The template's badge is the public `ossf-scorecard` one. This
-repository does not publish to Scorecard's public service (see
-CHANGELOG 0.0.11), so that badge would show a score that does not
-exist; it shows the scan workflow's status instead, and
-`test-scorecard-policy.py` forbids the public badge.
+The badge is the template's public `ossf-scorecard` one. From 0.0.18
+the Scorecard workflow publishes its results, so the badge shows a real
+score; `test-scorecard-policy.py` holds the workflow to the rules that
+publishing depends on.
 """
 
 import pathlib
@@ -50,7 +49,7 @@ HEADINGS = [
 STRUCTURE = [
     "<!-- SPDX-License-Identifier:",
     f'<h1 align="center">{PROJECT}</h1>',
-    "/scorecard.yml?style=for-the-badge",
+    f"img.shields.io/ossf-scorecard/github.com/sebastienrousseau/{PROJECT}?style=for-the-badge",
 ]
 
 FENCED = re.compile(r"```.*?```", re.S)
