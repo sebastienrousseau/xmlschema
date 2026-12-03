@@ -193,9 +193,23 @@ jobs:
           (cd dist && sha256sum xmlschema-* > "xmlschema-$v.sha256")
           cat "dist/xmlschema-$v.sha256"
 
-      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+      - id: provenance
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
           subject-path: dist/*
+
+      # The same attestation as release assets, so it can be checked
+      # without the GitHub API: the Sigstore bundle (`gh attestation
+      # verify <file> --bundle xmlschema-<version>.sigstore.json --repo
+      # sebastienrousseau/xmlschema`) and its in-toto DSSE envelope, which
+      # OpenSSF Scorecard's Signed-Releases check reads as provenance.
+      - name: Attach the provenance
+        env:
+          BUNDLE: ${{ steps.provenance.outputs.bundle-path }}
+        run: |
+          v="${{ needs.preflight.outputs.version }}"
+          cp "$BUNDLE" "dist/xmlschema-$v.sigstore.json"
+          jq -ce .dsseEnvelope "$BUNDLE" > "dist/xmlschema-$v.intoto.jsonl"
 
       - name: Compose the release page
         env:
@@ -216,7 +230,7 @@ jobs:
             echo 'SHA-256 of every asset attached to this release:'
             echo
             echo '```text'
-            cat "dist/xmlschema-$v.sha256"
+            (cd dist && sha256sum -- *)
             echo '```'
             echo
             echo "**Full Changelog**: https://github.com/$GITHUB_REPOSITORY/compare/$prev...$GITHUB_REF_NAME"
