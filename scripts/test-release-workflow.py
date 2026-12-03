@@ -59,10 +59,14 @@ class ReleaseProvenance(unittest.TestCase):
             if line and not line.startswith("          "):
                 break
             lines.append(line[10:])
-        script = "\n".join(lines).replace(
-            "${{ needs.preflight.outputs.version }}", "0.0.0")
-        subprocess.run(["bash", "-euo", "pipefail", "-c", script],
-                       cwd=cwd, env=env, check=True)
+        script = "\n".join(lines)
+        # Resolve only what Actions would: the preflight job's output,
+        # where the workflow has that job. Any other ${{ }} is left for
+        # bash to reject, so a step reading a missing output fails here.
+        if "\n  preflight:\n" in self.workflow:
+            script = script.replace("${{ needs.preflight.outputs.version }}", "0.0.0")
+        subprocess.run(["bash", "-euo", "pipefail", "-c", script], cwd=cwd,
+                       env={**env, "GITHUB_REF_NAME": "v0.0.0"}, check=True)
 
     def test_bundle_and_envelope_are_attached(self):
         self.assertIn("      - id: provenance\n"

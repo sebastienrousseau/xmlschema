@@ -207,7 +207,7 @@ jobs:
         env:
           BUNDLE: ${{ steps.provenance.outputs.bundle-path }}
         run: |
-          v="${{ needs.preflight.outputs.version }}"
+          v="${GITHUB_REF_NAME#v}"
           cp "$BUNDLE" "dist/xmlschema-$v.sigstore.json"
           jq -ce .dsseEnvelope "$BUNDLE" > "dist/xmlschema-$v.intoto.jsonl"
 
