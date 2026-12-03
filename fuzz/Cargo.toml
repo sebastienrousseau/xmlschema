@@ -2,7 +2,7 @@
 
 [package]
 name = "xmlschema-fuzz"
-version = "0.0.18"
+version = "0.0.19"
 publish = false
 license = "MIT OR Apache-2.0"
 edition = "2024"

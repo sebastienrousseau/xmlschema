@@ -8,7 +8,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 Every member of the [oxml](https://github.com/sebastienrousseau/oxml)
 suite ships the same version number.
 
-## [0.0.18] - Unreleased
+## [0.0.19] - Unreleased
+
+### Changed
+
+- **No personal email address.** Security and conduct reports go
+  through GitHub's private vulnerability reporting, and the Cargo
+  `authors` field and SPDX headers name the GitHub noreply address.
+  `.github/allowed_signers` keeps the original key's principal, so the
+  0.0.17 tags still verify.
+- **Provenance on the release page.** Each GitHub release attaches the
+  build's SLSA attestation as `xmlschema-<version>.sigstore.json` (check it
+  with `gh attestation verify <file> --bundle`) and its in-toto envelope
+  as `xmlschema-<version>.intoto.jsonl`. The Checksums block lists every
+  attached asset; it used to leave out the `.sha256` file.
+- **Scorecard can read branch protection.** The Scorecard analysis uses
+  a read-only `SCORECARD_TOKEN` when the secret is set, so the
+  Branch-Protection check no longer ends in an internal error.
+
+## [0.0.18] - 2026-12-02
 
 ### Added
 
