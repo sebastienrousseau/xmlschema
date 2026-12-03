@@ -13,7 +13,7 @@ documentation = "https://docs.rs/xmlschema"
 readme = "README.md"
 keywords = ["xml", "xsd", "schema", "validation", "safe"]
 categories = ["parser-implementations", "encoding"]
-authors = ["Sebastien Rousseau <sebastian.rousseau@gmail.com>"]
+authors = ["Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"]
 autoexamples = false
 include = [
     "/Cargo.toml",

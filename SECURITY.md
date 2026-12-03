@@ -7,10 +7,8 @@ fixes.
 
 ## Reporting a vulnerability
 
-Please report privately, not as a public issue:
-
-- GitHub's [private vulnerability reporting](https://github.com/sebastienrousseau/xmlschema/security/advisories/new)
-- or email <sebastian.rousseau@gmail.com>
+Please report privately, not as a public issue, through
+GitHub's [private vulnerability reporting](https://github.com/sebastienrousseau/xmlschema/security/advisories/new).
 
 You should get an acknowledgement within 72 hours.
 
