@@ -57,6 +57,11 @@ jobs:
         with:
           results_file: results.sarif
           results_format: sarif
+          # The default token cannot read classic branch protection, so
+          # Branch-Protection errors out. SCORECARD_TOKEN is a read-only
+          # fine-grained token (Administration: read) that can; while it
+          # is unset the default token is used, as before.
+          repo_token: ${{ secrets.SCORECARD_TOKEN || github.token }}
           publish_results: true
 
       # Retain comparisons for five days; missing output is a failure.
