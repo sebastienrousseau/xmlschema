@@ -30,8 +30,9 @@ Examples of unacceptable behaviour:
 ## Enforcement
 
 Instances of abusive, harassing, or otherwise unacceptable behaviour may
-be reported to <sebastian.rousseau@gmail.com>. All complaints will be
-reviewed and investigated promptly and fairly.
+be reported privately to the maintainer through GitHub's
+[private reporting](https://github.com/sebastienrousseau/xmlschema/security/advisories/new).
+All complaints will be reviewed and investigated promptly and fairly.
 
 ## Attribution
 

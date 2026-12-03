@@ -42,7 +42,11 @@ class ScorecardPolicy(unittest.TestCase):
         for value in ('results_file: results.sarif', 'results_format: sarif',
                       'publish_results: true'):
             self.assertIn('          ' + value + '\n', step + '\n')
-        self.assertNotIn('secrets.', self.workflow)
+        # One secret only: the read-only token Branch-Protection needs.
+        self.assertEqual(re.findall(r'secrets\.\w+', self.workflow),
+                         ['secrets.SCORECARD_TOKEN'])
+        self.assertIn('          repo_token: ${{ secrets.SCORECARD_TOKEN'
+                      ' || github.token }}\n', step + '\n')
 
     def test_analysis_job_passes_webapp_verification(self):
         job = self.jobs['analysis']

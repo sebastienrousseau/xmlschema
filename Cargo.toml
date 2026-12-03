@@ -3,7 +3,7 @@ members = ["conformance"]
 
 [package]
 name = "xmlschema"
-version = "0.0.18"
+version = "0.0.19"
 edition = "2024"
 rust-version = "1.89.0"
 license = "MIT OR Apache-2.0"
@@ -13,7 +13,7 @@ documentation = "https://docs.rs/xmlschema"
 readme = "README.md"
 keywords = ["xml", "xsd", "schema", "validation", "safe"]
 categories = ["parser-implementations", "encoding"]
-authors = ["Sebastien Rousseau <sebastian.rousseau@gmail.com>"]
+authors = ["Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"]
 autoexamples = false
 include = [
     "/Cargo.toml",
