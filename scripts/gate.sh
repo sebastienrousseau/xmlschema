@@ -58,6 +58,7 @@ step "no tracked build dir" bash -c '! git ls-files | grep -qx target'
 step "fmt"            cargo "+$TOOLCHAIN" fmt --all --check
 step "clippy"         cargo "+$TOOLCHAIN" clippy --workspace --all-targets --all-features -- -D warnings
 step "tests"          cargo "+$TOOLCHAIN" test --all-features
+step "fuzz seed replay" bash scripts/fuzz-replay.sh
 step "rustdoc"        env RUSTDOCFLAGS="-D warnings" cargo "+$TOOLCHAIN" doc --no-deps --all-features
 # CI greps for this rather than trusting that it is still there. A
 # crate that quietly loses the attribute keeps compiling.
