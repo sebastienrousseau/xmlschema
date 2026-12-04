@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 Every member of the [oxml](https://github.com/sebastienrousseau/oxml)
 suite ships the same version number.
 
-## [0.0.19] - Unreleased
+## [0.0.19] - 2026-12-03
 
 ### Changed
 
