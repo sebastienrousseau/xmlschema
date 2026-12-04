@@ -36,3 +36,9 @@ updates:
     # commit SHA and the toolchain moved into a `with: toolchain:` input,
     # so the two are no longer conflated -- Dependabot updates the SHA and
     # leaves the compiler alone. Keeping the ignore would freeze the pin.
+
+  # ClusterFuzzLite's build image, pinned by digest (AGENTS.md 6.1).
+  - package-ecosystem: docker
+    directory: "/.clusterfuzzlite"
+    schedule:
+      interval: weekly

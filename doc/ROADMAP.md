@@ -2,6 +2,10 @@
 
 # Roadmap
 
+> **Superseded on 2026-12-04** by the family's
+> [oxml Implementation Plan](https://github.com/sebastienrousseau/oxml/blob/main/docs/IMPLEMENTATION-PLAN.md).
+> Kept until 2027-03-04 for links; do not act on it.
+
 ## Where this is
 
 An XML Schema validator in pure Rust, built on `oxml`. Schema parsing,
