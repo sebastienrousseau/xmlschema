@@ -71,9 +71,9 @@ dependencies = [
 
 [[package]]
 name = "oxml"
-version = "0.0.19"
+version = "0.0.20"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "07dd9ae71b5a23bee7005a3dbf5554e092bb5ac5d638678fa87d04ce6b3d903d"
+checksum = "2429b64d21ffe48004e3ae90a8ce12f60074f05479f11c58d6c513a6678ef104"
 
 [[package]]
 name = "r-efi"
@@ -89,14 +89,14 @@ checksum = "f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba"
 
 [[package]]
 name = "xmlschema"
-version = "0.0.19"
+version = "0.0.20"
 dependencies = [
  "oxml",
 ]
 
 [[package]]
 name = "xmlschema-fuzz"
-version = "0.0.19"
+version = "0.0.20"
 dependencies = [
  "libfuzzer-sys",
  "oxml",
