@@ -3,7 +3,7 @@
 #
 # ClusterFuzzLite's build image for Rust (AGENTS.md 6.1), pinned by
 # digest so the tag cannot change what builds; Dependabot moves it.
-FROM gcr.io/oss-fuzz-base/base-builder-rust:v1@sha256:04d8f7402b077287a508306c1c16a2eddef2bcf99f12b6bb0cf7b3e00d904b23
+FROM gcr.io/oss-fuzz-base/base-builder-rust:v1@sha256:47c4d217c0dc7d81f4bf36a8a8ee2ed2127ddfd435b5affe2056d7de9c218dca
 COPY . $SRC/xmlschema
 WORKDIR $SRC/xmlschema
 COPY .clusterfuzzlite/build.sh $SRC/
