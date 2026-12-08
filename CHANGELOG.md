@@ -8,6 +8,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 Every member of the [oxml](https://github.com/sebastienrousseau/oxml)
 suite ships the same version number.
 
+## [Unreleased]
+
+### Changed
+
+- **Tags signed on the CachyOS workstation verify.**
+  `.github/allowed_signers` lists its ED25519 key
+  (`SHA256:6ikFVl77+EMgfPWWJIlHX5RFh3JMONgPABu/dT6nir8`), and every
+  entry names the GitHub noreply address. Earlier tags still verify.
+
 ## [0.0.20] - Unreleased
 
 ### Added
