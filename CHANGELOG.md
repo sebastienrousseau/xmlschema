@@ -10,6 +10,11 @@ suite ships the same version number.
 
 ## [Unreleased]
 
+### Fixed
+
+- **Lockfiles moved off the yanked serde 1.0.229** (and its `serde_core`
+  and `serde_derive`) to 1.0.230, which `cargo deny` required.
+
 ## [0.0.21] - 2026-12-08
 
 ### Added
