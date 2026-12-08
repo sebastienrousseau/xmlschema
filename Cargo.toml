@@ -36,6 +36,9 @@ oxml = { version = "=0.0.21", default-features = false, features = [
 
 [dev-dependencies]
 criterion = { version = "0.8", default-features = false, features = ["cargo_bench_support"] }
+# Not used directly: criterion pulls it in. The floor keeps RUSTSEC-2026-0649,
+# RUSTSEC-2026-0650 (fixed in 1.0.157) and RUSTSEC-2026-0659 out of the lockfile.
+serde_json = { version = "1.0.157", default-features = false, features = ["std"] }
 
 [[example]]
 name = "validate"

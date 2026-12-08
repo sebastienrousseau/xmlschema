@@ -26,6 +26,10 @@ suite ships the same version number.
 
 ### Changed
 
+- **serde_json floored at 1.0.157** in the dev-dependencies. Criterion
+  pulled 1.0.151, affected by RUSTSEC-2026-0649, RUSTSEC-2026-0650 and
+  RUSTSEC-2026-0659, which failed `cargo deny`; benchmarks only, nothing
+  in the published crate.
 - Depends on the published oxml 0.0.21 (`=0.0.21`), the family's
   release this crate ships with. oxml 0.0.21 fixes GHSA-ccjf-58vf-f66c
   (CVE pending): denial of service through `<!ATTLIST>` defaults,
