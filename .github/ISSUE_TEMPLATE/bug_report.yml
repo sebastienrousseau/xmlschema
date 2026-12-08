@@ -6,7 +6,7 @@ body:
     id: version
     attributes:
       label: xmlschema version
-      placeholder: "0.0.20"
+      placeholder: "0.0.21"
     validations:
       required: true
   - type: textarea

@@ -218,9 +218,9 @@ checksum = "d6790f58c7ff633d8771f42965289203411a5e5c68388703c06e14f24770b41e"
 
 [[package]]
 name = "oxml"
-version = "0.0.20"
+version = "0.0.21"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2429b64d21ffe48004e3ae90a8ce12f60074f05479f11c58d6c513a6678ef104"
+checksum = "74ad5361f16f2cd9d45269afc389bd1dd78d424319ea5a45d5adf7a5b61c02f5"
 
 [[package]]
 name = "page_size"
@@ -433,7 +433,7 @@ dependencies = [
 
 [[package]]
 name = "xmlschema"
-version = "0.0.20"
+version = "0.0.21"
 dependencies = [
  "criterion",
  "oxml",
@@ -441,7 +441,7 @@ dependencies = [
 
 [[package]]
 name = "xmlschema-conformance"
-version = "0.0.20"
+version = "0.0.21"
 dependencies = [
  "oxml",
  "xmlschema",

@@ -10,6 +10,8 @@ suite ships the same version number.
 
 ## [Unreleased]
 
+## [0.0.21] - 2026-12-08
+
 ### Added
 
 - **Repository files for contributors and verifiers:** `AGENTS.md`,
@@ -24,12 +26,16 @@ suite ships the same version number.
 
 ### Changed
 
+- Depends on the published oxml 0.0.21 (`=0.0.21`), the family's
+  release this crate ships with. oxml 0.0.21 fixes GHSA-ccjf-58vf-f66c
+  (CVE pending): denial of service through `<!ATTLIST>` defaults,
+  quadratic entity expansion and deep serialisation.
 - **Tags signed on the CachyOS workstation verify.**
   `.github/allowed_signers` lists its ED25519 key
   (`SHA256:6ikFVl77+EMgfPWWJIlHX5RFh3JMONgPABu/dT6nir8`), and every
   entry names the GitHub noreply address. Earlier tags still verify.
 
-## [0.0.20] - Unreleased
+## [0.0.20] - 2026-12-05
 
 ### Added
 
