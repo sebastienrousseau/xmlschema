@@ -5,6 +5,19 @@
 xmlschema is pre-1.0. Only the most recent `0.0.x` release receives security
 fixes.
 
+| Version | Security fixes |
+| ------- | -------------- |
+| latest `0.0.x` | yes |
+| any earlier `0.0.x` | no: upgrade; `0.0.x` releases are additive unless the changelog marks a change as breaking |
+
+A release stops receiving fixes the day the next one ships. A fix ships
+as a new `0.0.x` release, and its advisory names the first fixed
+version. The whole oxml suite ships at one version, so a fix in oxml
+reaches this crate in the same release.
+
+How to check that a release is the one this repository built:
+[doc/VERIFYING.md](doc/VERIFYING.md).
+
 ## Reporting a vulnerability
 
 Please report privately, not as a public issue, through

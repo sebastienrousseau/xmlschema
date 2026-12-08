@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>
+# SPDX-License-Identifier: Apache-2.0 OR MIT
 #
 # Everything CI runs, locally, in the order that fails fastest.
 #
@@ -98,6 +100,8 @@ step "package claims" python3 scripts/check-package.py
 # and no baselined one made worse. Needs `rust-code-analysis-cli`
 # 0.0.25 (`cargo install rust-code-analysis-cli --version 0.0.25 --locked`).
 step "complexity ratchet" python3 scripts/check-complexity.py
+# SPDX header in every source file, licence texts in LICENSES/.
+step "SPDX headers"   python3 scripts/check-spdx.py
 step "README template" python3 scripts/check-readme.py
 # The version the CI action bundles (see the `markdown` job in ci.yml).
 step "Markdown lint" npx --yes markdownlint-cli2@0.24.2

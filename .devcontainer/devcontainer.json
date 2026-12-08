@@ -1,0 +1,20 @@
+// SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+//
+// Everything `bash scripts/gate.sh` needs: the gate and MSRV toolchains,
+// the no_std targets, the complexity tool, Node for the Markdown lint,
+// and the W3C suite. See DEVELOPMENT.md.
+{
+  "name": "xmlschema",
+  "image": "mcr.microsoft.com/devcontainers/rust:1-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": { "version": "lts" },
+    "ghcr.io/devcontainers/features/python:1": { "version": "3.12" }
+  },
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  "customizations": {
+    "vscode": {
+      "extensions": ["rust-lang.rust-analyzer", "EditorConfig.EditorConfig"]
+    }
+  }
+}

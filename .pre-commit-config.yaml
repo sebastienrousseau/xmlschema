@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+#
+# Fast checks before each commit, all local: nothing is downloaded.
+# Install with `pre-commit install`; the full gate is
+# `bash scripts/gate.sh` (DEVELOPMENT.md).
+repos:
+  - repo: local
+    hooks:
+      - id: cargo-fmt
+        name: cargo fmt
+        entry: cargo fmt --all --check
+        language: system
+        types: [rust]
+        pass_filenames: false
+      - id: spdx
+        name: SPDX headers
+        entry: python3 scripts/check-spdx.py
+        language: system
+        types_or: [rust, python, shell]
+        pass_filenames: false
+      - id: clippy
+        name: cargo clippy
+        entry: cargo clippy --all-targets --all-features -- -D warnings
+        language: system
+        types: [rust]
+        pass_filenames: false
