@@ -31,7 +31,7 @@ MSRV="${XMLSCHEMA_MSRV:-1.89.0}"
 # it.
 export RUSTFLAGS="${RUSTFLAGS:--D warnings}"
 FAILED=()
-LOG="$(mktemp -t xmlschema-gate)"
+LOG="$(mktemp "${TMPDIR:-/tmp}/xmlschema-gate.XXXXXX")"
 trap 'rm -f "$LOG"' EXIT
 
 step() {
