@@ -11,10 +11,13 @@ import tomllib
 import unittest
 
 ROOT = Path(__file__).resolve().parent.parent
-# The approved release signers: the original ED25519 key, and from
-# 0.0.18 the maintainer's Secretive (Secure Enclave) ECDSA key.
-SIGNER = ('sebastian.rousseau@gmail.com namespaces="git" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDjGRQyeM79nAb4GHcpGzXMKq7HE3xyEOev4gVsnBN1e\n'
-          'sebastienrousseau@users.noreply.github.com namespaces="git" ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBPreWyAFLkagDnH3b494TeKWSaFWAhpZEvF5QZKxBZygMT1vbfbfLf4HPRwnmAp0lODna8RLaO7uG5D0c885V6M=\n')
+# The approved release signers: the original ED25519 key, from 0.0.18
+# the maintainer's Secretive (Secure Enclave) ECDSA key, and from 0.0.21
+# the CachyOS workstation's ED25519 key. Every entry names the noreply
+# address.
+SIGNER = ('sebastienrousseau@users.noreply.github.com namespaces="git" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDjGRQyeM79nAb4GHcpGzXMKq7HE3xyEOev4gVsnBN1e\n'
+          'sebastienrousseau@users.noreply.github.com namespaces="git" ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBPreWyAFLkagDnH3b494TeKWSaFWAhpZEvF5QZKxBZygMT1vbfbfLf4HPRwnmAp0lODna8RLaO7uG5D0c885V6M=\n'
+          'sebastienrousseau@users.noreply.github.com namespaces="git" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDpyzi+T8b2k/LF5b5F4LpczG41nhKAa+DksbII8NDEq\n')
 
 
 def run(args, cwd, env):

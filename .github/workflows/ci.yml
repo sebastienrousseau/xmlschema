@@ -235,6 +235,8 @@ jobs:
       # number or drop a row, so the backlog shrinks and never grows.
       - name: No function may get more complex than the baseline
         run: python3 scripts/check-complexity.py
+      - name: SPDX header in every source file, licence texts in LICENSES/
+        run: python3 scripts/check-spdx.py
 
   readme:
     name: README follows the template

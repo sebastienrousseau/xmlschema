@@ -8,7 +8,38 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 Every member of the [oxml](https://github.com/sebastienrousseau/oxml)
 suite ships the same version number.
 
-## [0.0.20] - Unreleased
+## [Unreleased]
+
+## [0.0.21] - 2026-12-08
+
+### Added
+
+- **Repository files for contributors and verifiers:** `AGENTS.md`,
+  `SUPPORT.md`, `DEVELOPMENT.md`, `.editorconfig`, a local-only
+  pre-commit config, a dev container, `KEYS.asc` with the signing keys'
+  fingerprints, and `doc/VERIFYING.md`, whose tag, checksum and
+  provenance steps were run against v0.0.20. `SECURITY.md` states the
+  support period.
+- **REUSE-style licensing:** `LICENSES/` holds both licence texts,
+  every Rust, Python and shell file carries an SPDX header, and
+  `scripts/check-spdx.py` enforces both in the gate and CI.
+
+### Changed
+
+- **serde_json floored at 1.0.157** in the dev-dependencies. Criterion
+  pulled 1.0.151, affected by RUSTSEC-2026-0649, RUSTSEC-2026-0650 and
+  RUSTSEC-2026-0659, which failed `cargo deny`; benchmarks only, nothing
+  in the published crate.
+- Depends on the published oxml 0.0.21 (`=0.0.21`), the family's
+  release this crate ships with. oxml 0.0.21 fixes GHSA-ccjf-58vf-f66c
+  (CVE pending): denial of service through `<!ATTLIST>` defaults,
+  quadratic entity expansion and deep serialisation.
+- **Tags signed on the CachyOS workstation verify.**
+  `.github/allowed_signers` lists its ED25519 key
+  (`SHA256:6ikFVl77+EMgfPWWJIlHX5RFh3JMONgPABu/dT6nir8`), and every
+  entry names the GitHub noreply address. Earlier tags still verify.
+
+## [0.0.20] - 2026-12-05
 
 ### Added
 
