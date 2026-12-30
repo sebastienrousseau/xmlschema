@@ -114,7 +114,7 @@ fn no_schema_in_the_suite_panics_the_validator() {
 /// `oxml` a per-submission table sat two eras out of date while the
 /// summary above it was current, in the same file, for months.
 ///
-/// This checked `README.md` alone until 0.0.7, and `doc/TESTING.md`
+/// This checked `README.md` alone until 0.0.7, and `docs/TESTING.md`
 /// drifted behind it exactly as predicted -- quoting 95.6% of 34,514
 /// decided when the run gave 95.0% of 35,942. A check that covers one
 /// of two documents reports success over the one it does not read.
@@ -141,12 +141,12 @@ fn the_published_figures_are_current() {
         "README.md does not state the suite size `{pretty}`"
     );
 
-    // `doc/TESTING.md` quotes the report's own two lines verbatim, so
+    // `docs/TESTING.md` quotes the report's own two lines verbatim, so
     // it is checked against the string the report would print rather
     // than against a rate reformatted here. Building the expected text
     // independently is how `oxml`'s equivalent came to demand a figure
     // its own tool never produced.
-    let testing = include_str!("../../doc/TESTING.md");
+    let testing = include_str!("../../docs/TESTING.md");
     let headline = format!(
         "{} pass, {} fail, {} panic, {} unsupported, {} blocked",
         counts.pass,
@@ -157,7 +157,7 @@ fn the_published_figures_are_current() {
     );
     assert!(
         testing.contains(&headline),
-        "doc/TESTING.md does not report `{headline}`"
+        "docs/TESTING.md does not report `{headline}`"
     );
     let rates = format!(
         "{:.1}% of {} decided ({:.1}% coverage of {})",
@@ -168,6 +168,6 @@ fn the_published_figures_are_current() {
     );
     assert!(
         testing.contains(&rates),
-        "doc/TESTING.md does not report `{rates}`"
+        "docs/TESTING.md does not report `{rates}`"
     );
 }

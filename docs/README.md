@@ -15,7 +15,9 @@
 | [POLICIES.md](POLICIES.md) | MSRV, versioning, dependencies |
 | [ROADMAP.md](ROADMAP.md) | What comes next |
 | [ASSURANCE-CASE.md](ASSURANCE-CASE.md) | The evidence offered for this crate's claims |
-| [adr/](adr/index.md) | Decision records: Markdown linting, Scorecard publication |
+| [DEPENDENCIES.md](DEPENDENCIES.md) | What each dependency is for, and why the set only shrinks |
+| [IMPLEMENTATION-PLAN.md](IMPLEMENTATION-PLAN.md) | Where the family's plan is |
+| [adr/](adr/index.md) | Decision records |
 
 The XML library's documentation:
-<https://github.com/sebastienrousseau/oxml/tree/main/doc>.
+<https://github.com/sebastienrousseau/oxml/tree/main/docs>.

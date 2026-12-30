@@ -19,5 +19,5 @@ machine returned confidence intervals spanning 566–906 µs for a single
 case — a spread wider than most changes worth measuring — because the
 machine was busy. A figure without its conditions is not a
 measurement. See
-[oxml's BENCHMARKS.md](https://github.com/sebastienrousseau/oxml/blob/main/doc/BENCHMARKS.md)
+[oxml's BENCHMARKS.md](https://github.com/sebastienrousseau/oxml/blob/main/docs/BENCHMARKS.md)
 for the method and what a published number has to carry.

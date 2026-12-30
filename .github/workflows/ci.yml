@@ -173,7 +173,7 @@ jobs:
         with:
           toolchain: nightly-2026-10-13
           components: llvm-tools-preview
-      - uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
+      - uses: taiki-e/install-action@fa9a24974447b01f323a039fb99616ba813a2037 # v2.91.10
         with:
           tool: cargo-llvm-cov@0.9.2
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
@@ -282,7 +282,7 @@ jobs:
         with:
           toolchain: 1.98.0
           components: llvm-tools-preview
-      - uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
+      - uses: taiki-e/install-action@fa9a24974447b01f323a039fb99616ba813a2037 # v2.91.10
         with:
           tool: cargo-llvm-cov@0.9.2
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
@@ -381,7 +381,7 @@ jobs:
         with:
           toolchain: 1.98.0
           components: llvm-tools-preview
-      - uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
+      - uses: taiki-e/install-action@fa9a24974447b01f323a039fb99616ba813a2037 # v2.91.10
         with:
           tool: cargo-llvm-cov@0.9.2
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
@@ -391,3 +391,78 @@ jobs:
       - run: >
           cargo llvm-cov --remap-path-prefix --all-features --fail-under-lines 95
           --ignore-filename-regex 'builds/cargo/package'
+
+  repository:
+    name: Documentation links and dependency baseline
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Link-check the documentation
+        run: python3 scripts/check-doc-links.py
+      # Third-party crates, actions, images and tools: the set only
+      # shrinks (docs/DEPENDENCIES.md).
+      - name: Dependency baseline
+        run: python3 scripts/dependency-gate.py
+
+  semver:
+    name: API breakage
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
+        with:
+          toolchain: 1.98.0
+      - uses: taiki-e/install-action@fa9a24974447b01f323a039fb99616ba813a2037 # v2.91.10
+        with:
+          tool: cargo-semver-checks@0.51.0
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      # A break is allowed before 0.1.0 only when the CHANGELOG says so.
+      - name: No unannounced API break since the published version
+        run: bash scripts/check-api.sh
+
+  reproducible:
+    name: Reproducible build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
+        with:
+          toolchain: 1.98.0
+      - name: Two builds in two directories give the same bytes
+        run: bash scripts/reproducible.sh
+
+  devcontainer:
+    name: Dev container
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build the image
+        run: docker build -f .devcontainer/Dockerfile -t dev .
+      # What opening the container costs once the image is there: start
+      # it and run postCreateCommand.
+      - name: It is ready in under a minute
+        run: |
+          command="$(sed -n 's/^  "postCreateCommand": "\(.*\)",$/\1/p' .devcontainer/devcontainer.json)"
+          [ -n "$command" ]
+          start="$(date +%s)"
+          timeout 60 docker run --rm -v "$PWD:/workspace:ro" -w /workspace dev \
+            bash -c "$command"
+          echo "ready in $(( $(date +%s) - start )) s"
+      - name: The tests pass inside it
+        run: >
+          docker run --rm -v "$PWD:/workspace:ro" -w /workspace
+          -e CARGO_TARGET_DIR=/tmp/target dev cargo test --locked --all-features
+
+  readme-snippets:
+    name: README install and Quick Start
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
+        with:
+          toolchain: 1.98.0
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - name: Install and run what the README says
+        run: python3 scripts/test-readme-snippets.py

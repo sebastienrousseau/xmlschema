@@ -4,7 +4,7 @@
 """Fail if a documented test count is not the number the suite produces.
 
 Every crate here states how many tests it has, in the README and in
-doc/TESTING.md and doc/ASSURANCE-CASE.md. Nothing measured those
+docs/TESTING.md and docs/ASSURANCE-CASE.md. Nothing measured those
 numbers, so they decayed: oxml stated three different totals in three
 places (403+26, 367+22, 385+22) when the real figure was 428+26;
 oxml-mcp claimed 57 tests while having 40, because the JSON tests left
@@ -65,7 +65,7 @@ def measure() -> tuple[int, int]:
 
 def documents() -> list[pathlib.Path]:
     out = [ROOT / "README.md"]
-    out += sorted((ROOT / "doc").glob("*.md")) if (ROOT / "doc").is_dir() else []
+    out += sorted((ROOT / "docs").glob("*.md")) if (ROOT / "docs").is_dir() else []
     return [p for p in out if p.exists()]
 
 

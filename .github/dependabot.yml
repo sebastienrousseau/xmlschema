@@ -42,3 +42,9 @@ updates:
     directory: "/.clusterfuzzlite"
     schedule:
       interval: weekly
+
+  # The dev container's base image, pinned by digest.
+  - package-ecosystem: docker
+    directory: "/.devcontainer"
+    schedule:
+      interval: weekly

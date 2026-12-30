@@ -17,7 +17,7 @@ and cardinality, and the derivation relation.
 The XML parsing is `oxml`'s, and carries the heavier verification: the
 W3C XML Conformance Test Suite at 2,557 of 2,557 decided tests with
 **zero panics**, five fuzz targets, Miri, and property tests. See
-<https://github.com/sebastienrousseau/oxml/blob/main/doc/TESTING.md>.
+<https://github.com/sebastienrousseau/oxml/blob/main/docs/TESTING.md>.
 
 So a malformed schema or document cannot crash this crate, because it
 cannot crash the parser.

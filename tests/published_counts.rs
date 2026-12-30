@@ -3,7 +3,7 @@
 
 //! The test count the docs quote must be the number of tests there are.
 //!
-//! Both `README.md` and `doc/TESTING.md` open by stating how many
+//! Both `README.md` and `docs/TESTING.md` open by stating how many
 //! tests this crate has. Nothing checked it, and by 0.0.7 both said
 //! 207 while the suite had grown to 235 -- the same drift the
 //! conformance figures suffered, from the same cause: a measured
@@ -36,7 +36,7 @@ fn the_published_test_count_is_current() {
     let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests");
     let count = declared_tests(&dir);
     let stated = format!("{count} tests");
-    for name in ["README.md", "doc/TESTING.md"] {
+    for name in ["README.md", "docs/TESTING.md"] {
         let path = Path::new(env!("CARGO_MANIFEST_DIR")).join(name);
         let text = fs::read_to_string(&path).expect("a readable document");
         assert!(
