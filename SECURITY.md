@@ -16,7 +16,7 @@ version. The whole oxml suite ships at one version, so a fix in oxml
 reaches this crate in the same release.
 
 How to check that a release is the one this repository built:
-[doc/VERIFYING.md](doc/VERIFYING.md).
+[docs/VERIFYING.md](docs/VERIFYING.md).
 
 ## Reporting a vulnerability
 

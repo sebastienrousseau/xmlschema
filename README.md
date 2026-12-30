@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
 
 <p align="center">
-  <img src="https://oxmllib.com/assets/logo.svg" alt="xmlschema logo" width="128" />
+  <img src="https://cloudcdn.pro/oxml/v1/logos/oxml.svg" alt="xmlschema logo" width="128" />
 </p>
 
 <h1 align="center">xmlschema</h1>
@@ -16,12 +16,12 @@
   <a href="https://docs.rs/xmlschema"><img src="https://img.shields.io/badge/docs.rs-xmlschema-66c2a5?style=for-the-badge&labelColor=555555&logo=docs.rs" alt="Docs" height="28" /></a>
   <a href="https://scorecard.dev/viewer/?uri=github.com/sebastienrousseau/xmlschema"><img src="https://img.shields.io/ossf-scorecard/github.com/sebastienrousseau/xmlschema?style=for-the-badge&label=OpenSSF%20Scorecard&logo=openssf" alt="OpenSSF Scorecard" height="28" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0%20OR%20MIT-blue.svg?style=for-the-badge" alt="License: Apache-2.0 OR MIT" height="28" /></a>
-  <a href="https://github.com/sebastienrousseau/xmlschema/blob/main/doc/POLICIES.md"><img src="https://img.shields.io/badge/MSRV-1.89.0-93450a.svg?style=for-the-badge&logo=rust" alt="MSRV 1.89.0" height="28" /></a>
+  <a href="https://github.com/sebastienrousseau/xmlschema/blob/main/docs/POLICIES.md"><img src="https://img.shields.io/badge/MSRV-1.89.0-93450a.svg?style=for-the-badge&logo=rust" alt="MSRV 1.89.0" height="28" /></a>
   <a href="https://www.bestpractices.dev/projects/14315"><img src="https://img.shields.io/cii/level/14315?style=for-the-badge&label=OpenSSF%20Best%20Practices&logo=openssf" alt="OpenSSF Best Practices" height="28" /></a>
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/sebastienrousseau/xmlschema/main/.github/demo.gif" alt="cargo run --example validate: a schema parsed once, documents validated against it, and every violation reported with its path" width="100%" />
+  <img src="https://cloudcdn.pro/xmlschema/v1/images/demo-0.0.22.gif" alt="cargo run --example validate: a schema parsed once, documents validated against it, and every violation reported with its path" width="100%" />
 </p>
 
 ---
@@ -41,8 +41,8 @@
 **Library reference**
 
 - [Capabilities at a glance](#capabilities-at-a-glance): the current surface by theme
-- [Ecosystem comparison](#ecosystem-comparison): short matrix; full table at [`doc/COMPARISON.md`](doc/COMPARISON.md)
-- [Benchmarks](#benchmarks): what is measured; method at [`doc/BENCHMARKS.md`](doc/BENCHMARKS.md)
+- [Ecosystem comparison](#ecosystem-comparison): short matrix; full table at [`docs/COMPARISON.md`](docs/COMPARISON.md)
+- [Benchmarks](#benchmarks): what is measured; method at [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md)
 - [Features](#features): module-level capability list
 - [Configuration](#configuration): core options
 - [Examples](#examples): runnable example index
@@ -72,18 +72,31 @@ Use the `oxml` version `xmlschema` itself pins, so a document crossing
 the core/schema boundary is one Rust type. `0.0.1` on crates.io is the
 *old* crate, which exposed no public API at all; do not use it.
 
+[Repology](https://repology.org/project/rust:xmlschema/versions) tracks which
+distributions ship xmlschema.
+
 ---
 
 ## Requirements
 
 - **Rust 1.89.0 or later** (`rust-version` in `Cargo.toml`, built in CI
-  with exactly that compiler). Policy: [`doc/POLICIES.md`](doc/POLICIES.md).
+  with exactly that compiler). Policy: [`docs/POLICIES.md`](docs/POLICIES.md).
 - **One runtime dependency**, `oxml`, with default features off and only
   `std` and `xpath` enabled.
 - **Platforms:** CI tests on Linux, macOS and Windows, and checks the
   library builds for `wasm32-unknown-unknown`. There is no C code and
   no FFI.
 - **No network or filesystem access** is needed or performed.
+
+Which Rust version does what:
+
+| Toolchain | Version | Used for |
+| :--- | :--- | :--- |
+| Minimum | 1.89.0 (`rust-version` in `Cargo.toml`) | The oldest that builds this crate; the MSRV job in CI builds on exactly it |
+| Development | 1.98.0 (`rust-toolchain.toml`) | Every other check, in CI and in `scripts/gate.sh` |
+| Nightly | 2026-10-13 | Fuzzing and branch coverage only; never needed to build |
+
+Raising the minimum is a breaking change and is listed in the CHANGELOG.
 
 ---
 
@@ -92,36 +105,41 @@ the core/schema boundary is one Rust type. `0.0.1` on crates.io is the
 ```rust
 use xmlschema::{parse_schema, validate};
 
-let xsd = r#"
-  <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
-    <xs:element name="book">
-      <xs:complexType>
-        <xs:sequence>
-          <xs:element name="title" type="xs:string"/>
-        </xs:sequence>
-        <xs:attribute name="lang" type="xs:string" use="required"/>
-      </xs:complexType>
-    </xs:element>
-  </xs:schema>
-"#;
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let schema = parse_schema(r#"
+      <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+        <xs:element name="book">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="title" type="xs:string"/>
+              <xs:element name="published" type="xs:date"/>
+            </xs:sequence>
+            <xs:attribute name="lang" type="xs:string" use="required"/>
+          </xs:complexType>
+        </xs:element>
+      </xs:schema>
+    "#)?;
 
-let schema = parse_schema(xsd)?;
-let doc = oxml::parse("<book lang='en'><title>Dune</title></book>")?;
+    let good = oxml::parse(
+        "<book lang='en'><title>Dune</title><published>1965-08-01</published></book>",
+    )?;
+    assert!(validate(&good, &schema).is_valid());
 
-assert!(validate(&doc, &schema).is_valid());
-# Ok::<(), Box<dyn std::error::Error>>(())
+    let bad = oxml::parse("<book><title>Dune</title><published>August</published></book>")?;
+    println!("{}", validate(&bad, &schema));
+    Ok(())
+}
+```
+
+It prints every violation, each with its path, not only the first:
+
+```text
+/book: missing required attribute `lang`
+/book/published: `August` is not a valid date (YYYY-MM-DD)
 ```
 
 Parse a schema once and validate as many documents against it as you
-like. Every violation is reported, each with a path:
-
-```text
-/invoice/issued — `22/08/2026` is not a valid date (YYYY-MM-DD)
-/invoice/line[1]/@currency — `pounds` does not match the pattern `[A-Z]{3}`
-/invoice/line[1]/amount — -5 must be greater than 0
-/invoice/line[2] — missing required attribute `currency`
-/invoice/line[2]/amount — `not a number` is not a valid decimal
-```
+like.
 
 ---
 
@@ -133,8 +151,8 @@ there is never a compatibility table to consult.
 | Component | Purpose | Use case |
 | :--- | :--- | :--- |
 | [`oxml`](https://github.com/sebastienrousseau/oxml) | Core: parser, tree, XPath 1.0 | Parse and query XML in safe Rust |
-| [`oxml-cli`](https://github.com/sebastienrousseau/oxml-cli) | Command-line querying, formatting and validation | XML work from a shell or script |
-| [`oxml-lsp`](https://github.com/sebastienrousseau/oxml-lsp) | XML analysis and linting; the LSP transport is not yet implemented | Diagnostics for editors and CI |
+| [`oxml-cli`](https://github.com/sebastienrousseau/oxml-cli) | Command-line querying and validation | XML work from a shell or script |
+| [`oxml-lsp`](https://github.com/sebastienrousseau/oxml-lsp) | Linter and language server | Diagnostics for editors and CI |
 | [`oxml-mcp`](https://github.com/sebastienrousseau/oxml-mcp) | Model Context Protocol server | XML tools for AI agents |
 | [`oxml-wasm`](https://github.com/sebastienrousseau/oxml-wasm) | WebAssembly bindings | XML in the browser and Node |
 | [`oxml-json`](https://github.com/sebastienrousseau/oxml-json) | A small JSON value, parser and serialiser | The family's JSON-RPC transport |
@@ -173,7 +191,7 @@ everything else correctly instead of failing wholesale.
 **What was skipped is reported.** `support::unsupported` audits a
 schema against what this crate enforces and names everything it does
 not, so "this document is valid" and "this document was checked" are
-never confused. Details: [`doc/COVERAGE.md`](doc/COVERAGE.md).
+never confused. Details: [`docs/COVERAGE.md`](docs/COVERAGE.md).
 
 ---
 
@@ -192,7 +210,7 @@ which binds libxml2 through C-FFI.
 what it costs: a C toolchain, `unsafe`, no WebAssembly target, and
 libxml2's CVE stream.
 
-See [`doc/COMPARISON.md`](doc/COMPARISON.md) for the evidence and complete matrix.
+See [`docs/COMPARISON.md`](docs/COMPARISON.md) for the evidence and complete matrix.
 
 ---
 
@@ -214,7 +232,7 @@ case returned confidence intervals spanning 566–906 µs, a spread wider
 than most changes worth measuring. A figure without its conditions is
 not a measurement.
 
-See [`doc/BENCHMARKS.md`](doc/BENCHMARKS.md) for methodology and full results.
+See [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md) for methodology and full results.
 
 ---
 
@@ -241,13 +259,13 @@ See [`doc/BENCHMARKS.md`](doc/BENCHMARKS.md) for methodology and full results.
   integer.
 - **`pattern`** is a hand-written engine for XSD's regular-expression
   dialect (always anchored, no captures, its own escapes), with bounded
-  nesting, quantifiers and backtracking. Why: [`doc/PATTERNS.md`](doc/PATTERNS.md).
+  nesting, quantifiers and backtracking. Why: [`docs/PATTERNS.md`](docs/PATTERNS.md).
 - **`derive`** decides *Particle Valid (Restriction)*: whether one
   content model is a valid restriction of another.
 - **`support::unsupported`** names what a given schema uses that this
   crate does not enforce.
 
-Architecture: [`doc/ARCHITECTURE.md`](doc/ARCHITECTURE.md).
+Architecture: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
 ---
 
@@ -320,7 +338,7 @@ file.
 The conformance step is **skipped loudly** when the suite has not been
 downloaded, and counts as a failure rather than vanishing. `fuzz/`
 holds `cargo-fuzz` targets. CI runs the same set on Linux, macOS and
-Windows. How it is verified: [`doc/TESTING.md`](doc/TESTING.md).
+Windows. How it is verified: [`docs/TESTING.md`](docs/TESTING.md).
 
 ---
 
@@ -354,12 +372,15 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 - [API documentation](https://docs.rs/xmlschema)
 - [User guide](https://oxmllib.com/schema/): the schema chapter of the
   oxml family manual at oxmllib.com
-- [`doc/`](doc/README.md): architecture, coverage, patterns, testing,
+- [Dependencies](https://github.com/sebastienrousseau/xmlschema/blob/main/docs/DEPENDENCIES.md): what each one is for
+- [Migration](https://github.com/sebastienrousseau/xmlschema/blob/main/docs/MIGRATION.md) from `xmllint` and `libxml`
+- [Implementation plan](https://github.com/sebastienrousseau/oxml/blob/main/docs/IMPLEMENTATION-PLAN.md): one plan for the oxml family
+- [`docs/`](docs/README.md): architecture, coverage, patterns, testing,
   comparison, benchmarks, migration from `xmllint` and `libxml`, FAQ,
   policies and roadmap
-- [CHANGELOG.md](CHANGELOG.md) and [`doc/release-notes/`](doc/release-notes/)
+- [CHANGELOG.md](CHANGELOG.md) and [`docs/release-notes/`](docs/release-notes/)
 - The XML library's documentation:
-  <https://github.com/sebastienrousseau/oxml/tree/main/doc>
+  <https://github.com/sebastienrousseau/oxml/tree/main/docs>
 
 ---
 
@@ -374,7 +395,7 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
   release, and a change is recorded in the CHANGELOG.
 - **Minimum toolchain discipline.** The MSRV is `rust-version` in
   `Cargo.toml`, built with exactly that compiler in CI. Raising it is
-  a deliberate, recorded change ([`doc/POLICIES.md`](doc/POLICIES.md)).
+  a deliberate, recorded change ([`docs/POLICIES.md`](docs/POLICIES.md)).
 - **Conformance ratchet.** The W3C suite's pass count is held by a
   committed baseline and may not fall.
 

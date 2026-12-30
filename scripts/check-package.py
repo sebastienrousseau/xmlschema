@@ -38,7 +38,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 # oxml-wasm's documents `free()` and `rootName()`, which are the
 # JavaScript names wasm-bindgen generates rather than Rust functions.
 # A check that cries wolf on correct documentation gets switched off.
-DESCRIBES_THIS_CRATE = ("doc/ASSURANCE-CASE.md",)
+DESCRIBES_THIS_CRATE = ("docs/ASSURANCE-CASE.md",)
 
 # Bare names that are not this crate's API and never will be.
 IGNORE = {

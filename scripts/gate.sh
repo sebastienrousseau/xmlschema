@@ -107,6 +107,15 @@ step "README template" python3 scripts/check-readme.py
 step "Markdown lint" npx --yes markdownlint-cli2@0.24.2
 step "wasm32 build"   cargo "+$TOOLCHAIN" check --lib --target wasm32-unknown-unknown
 
+# Relative links and anchors in every tracked Markdown file.
+step "doc links"      python3 scripts/check-doc-links.py
+# Third-party crates, actions, images and tools: the set only shrinks.
+step "dependency baseline" python3 scripts/dependency-gate.py
+# A break before 0.1.0 has to be announced in the CHANGELOG.
+step "API breakage"   env RUSTUP_TOOLCHAIN="$TOOLCHAIN" bash scripts/check-api.sh
+step "reproducible build" env RUSTUP_TOOLCHAIN="$TOOLCHAIN" bash scripts/reproducible.sh
+step "README snippets" env RUSTUP_TOOLCHAIN="$TOOLCHAIN" python3 scripts/test-readme-snippets.py
+
 step "MSRV $MSRV" cargo "+$MSRV" check --all-features
 
 echo
